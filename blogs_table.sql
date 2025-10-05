@@ -1,0 +1,10 @@
+CREATE TABLE `c43onlineblogapp`.`blogs` (
+    `b_id` INT NOT NULL AUTO_INCREMENT,
+    `b_title` VARCHAR(200) NOT NULL,
+    `b_content` VARCHAR(1000) NOT NULL,
+    `author_id` INT NULL,
+    `b_createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `b_updatedAt` TIMESTAMP on update CURRENT_TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`b_id`),
+    FOREIGN KEY (`author_id`) REFERENCES `users`(`u_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB;
